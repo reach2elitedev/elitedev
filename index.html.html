@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elite Dev | AI, Web, Mobile, Biotech, Fintech and IoT Software</title>
+<meta name="description" content="Elite Dev builds AI solutions, websites, mobile apps, SaaS platforms and deep tech products in biotech, fintech and IoT for businesses worldwide.">
+<meta property="og:title" content="Elite Dev | Modern digital solutions">
+<meta property="og:description" content="AI, web and mobile apps, biotech, fintech and IoT software built end to end.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="videos/ai-solutions.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+  --font-sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-display:"Inter",system-ui,sans-serif;
+  --font-mono:"DM Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --font-ui:"General Sans",var(--font-sans);
+  --font-hand:"Caveat",cursive;
+  --container:1200px;
+  /* keep your existing colour variables below */
+}
+:root{
+  --bg:#07111f; --bg2:#0b1220; --card:#0f1b2f; --line:rgba(255,255,255,.09);
+  --blue:#3b82f6; --blue-d:#2563eb; --sky:#93c5fd; --cyan:#22d3ee;
+  --text:#e8eefc; --muted:#9db0cf;
+  --r:22px;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Open Sans',sans-serif}
+html{scroll-behavior:smooth}
+body{background:var(--bg2);color:var(--text);line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- NAVBAR (your original, kept) ---------- */
+.navbar{width:100%;background:rgba(7,17,31,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:16px 7%;display:flex;align-items:center;justify-content:space-between;position:fixed;top:0;z-index:1000;border-bottom:1px solid rgba(255,255,255,.08)}
+.logo{color:#fff;font-size:28px;font-weight:700;letter-spacing:1px;text-decoration:none}
+.logo span{color:var(--blue)}
+.menu{display:flex;align-items:center;gap:35px;list-style:none}
+.menu li{position:relative}
+.menu li a{text-decoration:none;color:#fff;font-size:15px;font-weight:600;transition:.3s;padding:10px 0;display:block}
+.menu li a:hover{color:var(--blue)}
+.dropdown{position:absolute;top:55px;left:0;background:#111c2d;min-width:260px;border-radius:14px;padding:12px 0;opacity:0;visibility:hidden;transform:translateY(10px);transition:.35s ease;box-shadow:0 15px 40px rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.06)}
+.dropdown li{width:100%;list-style:none}
+.dropdown li a{padding:13px 22px;font-size:14px;color:#dbeafe;transition:.3s}
+.dropdown li a:hover{background:#1e293b;color:#60a5fa;padding-left:28px}
+.menu li:hover .dropdown{opacity:1;visibility:visible;transform:translateY(0)}
+.contact-btn{background:var(--blue-d);padding:12px 22px !important;border-radius:40px;transition:.3s}
+.contact-btn:hover{background:#1d4ed8;color:#fff !important}
+.menu-toggle{display:none;color:#fff;font-size:28px;cursor:pointer;background:none;border:0}
+@media(max-width:992px){
+  .menu-toggle{display:block}
+  .menu{position:absolute;top:100%;left:0;width:100%;background:#07111f;flex-direction:column;align-items:flex-start;padding:20px 7%;display:none;gap:14px;border-bottom:1px solid var(--line)}
+  .menu.active{display:flex}
+  .dropdown{position:relative;top:0;left:0;opacity:1;visibility:visible;transform:none;display:none;width:100%;margin-top:6px}
+  .menu li:hover .dropdown{display:block}
+}
+
+/* ---------- HERO VIDEO SLIDER ---------- */
+.hero{position:relative;height:100vh;min-height:560px;background:#050c18}
+.slides{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.slides::-webkit-scrollbar{display:none}
+.slide{position:relative;flex:0 0 100%;height:100%;scroll-snap-align:center;display:grid;place-items:center;background:#050c18}
+.slide video{width:100%;height:100%;object-fit:cover}
+.slide::after{content:"";position:absolute;inset:auto 0 0 0;height:38%;background:linear-gradient(to top,rgba(5,12,24,.92),transparent);pointer-events:none}
+.hero-ui{position:absolute;left:0;right:0;bottom:0;z-index:5;padding:0 7% 34px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;pointer-events:none}
+.hero-ui > *{pointer-events:auto}
+.hero-copy{max-width:520px}
+.hero-copy small{display:block;color:var(--cyan);font-weight:700;margin-bottom:6px}
+.hero-copy p{color:#cfdcf5;font-size:16px;line-height:1.55}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:40px;font-weight:700;font-size:15px;text-decoration:none;transition:.3s;border:1px solid transparent;cursor:pointer;font-family:inherit}
+.btn-primary{background:var(--blue-d);color:#fff}
+.btn-primary:hover{background:#1d4ed8;transform:translateY(-2px);box-shadow:0 10px 30px rgba(37,99,235,.45)}
+.btn-ghost{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.25)}
+.btn-ghost:hover{background:rgba(255,255,255,.16)}
+.ctrl{display:flex;align-items:center;gap:12px}
+.arrow{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font-size:20px;cursor:pointer;transition:.3s}
+.arrow:hover{background:var(--blue-d);border-color:var(--blue-d)}
+.dots{display:flex;gap:8px}
+.dots button{position:relative;width:46px;height:6px;border-radius:3px;border:0;background:rgba(255,255,255,.25);overflow:hidden;cursor:pointer}
+.dots button i{position:absolute;inset:0;background:var(--cyan);transform:scaleX(0);transform-origin:left}
+.dots button.on i{transform:scaleX(var(--p,0))}
+.dots button.done i{transform:scaleX(1)}
+.scrollhint{position:absolute;left:50%;top:92px;transform:translateX(-50%);z-index:5;font-size:13px;color:#b9c9e6;background:rgba(7,17,31,.6);border:1px solid var(--line);padding:6px 14px;border-radius:30px;backdrop-filter:blur(8px);white-space:nowrap}
+@media(max-width:640px){.hero{height:88vh}.hero-ui{padding-bottom:22px}.arrow{display:none}.dots button{width:30px}.scrollhint{top:84px}.hero-copy p{font-size:14px}}
+
+/* ---------- MARQUEE ---------- */
+.marq{border-block:1px solid var(--line);background:var(--bg);overflow:hidden;padding:18px 0}
+.track{display:flex;gap:48px;width:max-content;animation:marq 38s linear infinite}
+.track span{font-size:clamp(18px,2.4vw,26px);font-weight:700;color:#41567a;white-space:nowrap;display:flex;align-items:center;gap:48px}
+.track span::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--blue)}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* ---------- SECTIONS ---------- */
+section{padding:100px 0}
+.eyebrow{display:inline-block;color:var(--cyan);font-weight:700;font-size:14px;margin-bottom:14px}
+h2{font-size:clamp(30px,4.4vw,50px);line-height:1.12;font-weight:800;letter-spacing:-1px}
+h2 em{font-style:normal;background:linear-gradient(90deg,var(--blue),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);font-size:18px;max-width:620px;margin-top:16px}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:46px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}.d5{transition-delay:.4s}
+
+/* ---------- SERVICES ---------- */
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{position:relative;background:linear-gradient(170deg,#111f36,#0c1626);border:1px solid var(--line);border-radius:var(--r);padding:32px;overflow:hidden;transition:transform .35s,border-color .35s}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(59,130,246,.22),transparent 45%);opacity:0;transition:opacity .35s}
+.card:hover{transform:translateY(-6px);border-color:rgba(59,130,246,.5)}
+.card:hover::before{opacity:1}
+.card > *{position:relative}
+.ico{width:54px;height:54px;border-radius:16px;background:rgba(59,130,246,.14);display:grid;place-items:center;margin-bottom:22px;color:var(--sky)}
+.ico svg{width:28px;height:28px}
+.card h3{font-size:21px;font-weight:700;margin-bottom:8px}
+.card p{color:var(--muted);font-size:15px}
+.card ul{list-style:none;margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+.card li{font-size:12.5px;font-weight:600;color:var(--sky);background:rgba(59,130,246,.12);padding:5px 12px;border-radius:30px}
+@media(max-width:900px){.svc{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.svc{grid-template-columns:1fr}section{padding:76px 0}}
+
+/* ---------- PROJECTS ---------- */
+.projects{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 24px 30px;margin:0 -24px;scrollbar-width:thin;scrollbar-color:#27406b transparent}
+.proj{flex:0 0 min(440px,82vw);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:26px;overflow:hidden;transition:transform .4s,border-color .4s;text-decoration:none;display:block}
+.proj:hover{transform:translateY(-8px);border-color:rgba(34,211,238,.45)}
+.cover{height:240px;position:relative;overflow:hidden}
+.cover .ui{position:absolute;inset:26px 26px 0;border-radius:16px 16px 0 0;background:rgba(7,17,31,.62);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(6px);padding:16px;transition:transform .5s}
+.proj:hover .cover .ui{transform:translateY(-10px) scale(1.02)}
+.ui .tb{display:flex;gap:6px;margin-bottom:14px}
+.ui .tb i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.35)}
+.ui .ln{height:10px;border-radius:5px;background:rgba(255,255,255,.3);margin-bottom:9px}
+.ui .bl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.ui .bl b{height:56px;border-radius:10px;background:rgba(255,255,255,.14)}
+.ui .big{height:62px;border-radius:12px;background:rgba(255,255,255,.22);margin-top:12px}
+.pill-new{position:absolute;top:18px;right:18px;z-index:2;background:var(--cyan);color:#04101f;font-weight:800;font-size:12px;padding:5px 12px;border-radius:30px}
+.pinfo{padding:24px 26px 28px}
+.pinfo .tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.pinfo .tags span{font-size:12px;font-weight:700;color:var(--sky);background:rgba(59,130,246,.14);padding:4px 11px;border-radius:30px}
+.pinfo h3{font-size:23px;font-weight:700;margin-bottom:6px}
+.pinfo p{color:var(--muted);font-size:15px}
+.pinfo .go{display:inline-block;margin-top:14px;color:var(--cyan);font-weight:700;font-size:14px}
+.g1{background:linear-gradient(135deg,#1e3a8a,#0e7490)}
+.g2{background:linear-gradient(135deg,#065f46,#1d4ed8)}
+.g3{background:linear-gradient(135deg,#6d28d9,#2563eb)}
+.g4{background:linear-gradient(135deg,#1d4ed8,#0891b2)}
+.g5{background:linear-gradient(135deg,#b45309,#be123c)}
+.g6{background:linear-gradient(135deg,#7c3aed,#db2777)}
+.g7{background:linear-gradient(135deg,#475569,#0f766e)}
+.g8{background:linear-gradient(135deg,#ea580c,#16a34a)}
+
+/* ---------- PROCESS ---------- */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
+.step{position:relative;padding:30px 26px;border-radius:var(--r);border:1px solid var(--line);background:linear-gradient(170deg,#0f1b2f,#0a1424)}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--blue-d);font-weight:800;margin-bottom:18px}
+.step h3{font-size:19px;margin-bottom:6px}
+.step p{color:var(--muted);font-size:14.5px}
+.steps::before{content:"";position:absolute}
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}}
+
+/* ---------- VIDEO LIBRARY ---------- */
+.vids{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.vcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.vcard video{width:100%;aspect-ratio:16/9;object-fit:cover;background:#050c18}
+.vcard .in{padding:20px 22px 24px}
+.vcard h3{font-size:19px;margin-bottom:4px}
+.vcard p{color:var(--muted);font-size:14.5px}
+.vcard .btn{margin-top:14px;padding:10px 18px;font-size:14px}
+@media(max-width:900px){.vids{grid-template-columns:1fr}}
+
+/* ---------- REVIEWS ---------- */
+.reviews{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 24px 20px;margin:0 -24px;scrollbar-width:none}
+.reviews::-webkit-scrollbar{display:none}
+.rev{flex:0 0 min(420px,84vw);scroll-snap-align:start;background:linear-gradient(170deg,#111f36,#0c1626);border:1px solid var(--line);border-radius:var(--r);padding:30px;position:relative}
+.rev .stars{color:#fbbf24;letter-spacing:3px;margin-bottom:14px}
+.rev blockquote{font-size:17px;line-height:1.65;color:#dbe6fb}
+.rev .who{display:flex;align-items:center;gap:14px;margin-top:22px}
+.rev .av{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;font-weight:800;color:#04101f}
+.rev b{display:block;font-size:15px}
+.rev small{color:var(--muted);font-size:13px}
+.rev .sample{position:absolute;top:16px;right:18px;font-size:11px;font-weight:700;color:#fbbf24;border:1px dashed #fbbf24;border-radius:20px;padding:2px 10px}
+
+/* ---------- CTA ---------- */
+.cta{position:relative;border-radius:34px;padding:76px 30px;text-align:center;overflow:hidden;background:linear-gradient(135deg,#143a8a,#0a4a66 60%,#0b1a33);border:1px solid rgba(147,197,253,.25)}
+.cta::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;left:-140px;top:-200px;background:rgba(59,130,246,.45);filter:blur(100px);animation:float 9s ease-in-out infinite}
+.cta::after{content:"";position:absolute;width:480px;height:480px;border-radius:50%;right:-140px;bottom:-220px;background:rgba(34,211,238,.35);filter:blur(100px);animation:float 11s ease-in-out infinite reverse}
+@keyframes float{50%{transform:translate(70px,40px)}}
+.cta > *{position:relative;z-index:1}
+.cta h2{max-width:760px;margin:0 auto 14px}
+.cta p{color:#c9dbf7;max-width:560px;margin:0 auto 28px;font-size:18px}
+.cta .btns{justify-content:center}
+
+footer{border-top:1px solid var(--line);padding:50px 0 40px;margin-top:100px}
+.foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.foot p{color:var(--muted);font-size:14px;max-width:340px;margin-top:10px}
+.foot nav{display:flex;gap:26px;flex-wrap:wrap;color:var(--muted);font-size:14px;align-items:flex-start}
+.foot nav a{text-decoration:none}.foot nav a:hover{color:#fff}
+.copy{margin-top:34px;color:#5f7396;font-size:13px}
+
+/* cursor glow */
+#glow{position:fixed;width:420px;height:420px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(59,130,246,.13),transparent 65%);transform:translate(-50%,-50%);z-index:0;left:-999px;top:-999px}
+main,footer{position:relative;z-index:1}
+@media(hover:none){#glow{display:none}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .track,.cta::before,.cta::after{animation:none}
+  .rv{opacity:1;transform:none;transition:none}
+}
+</style>
+</head>
+<body>
+<div id="glow"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar" aria-label="Main">
+  <a class="logo" href="#top">Elite<span>Dev</span></a>
+  <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+  <ul class="menu" id="menu">
+    <li>
+      <a href="#services">Services</a>
+      <ul class="dropdown">
+        <li><a href="#services">Web Development</a></li>
+        <li><a href="#services">AI Solutions</a></li>
+        <li><a href="#services">UI/UX Design</a></li>
+        <li><a href="#services">Mobile App Development</a></li>
+        <li><a href="#services">Cloud &amp; DevOps</a></li>
+        <li><a href="#services">E-Commerce Solutions</a></li>
+      </ul>
+    </li>
+    <li>
+      <a href="#services">Industries</a>
+      <ul class="dropdown">
+        <li><a href="#services">Healthcare &amp; Life Sciences</a></li>
+        <li><a href="#services">Banking &amp; Finance</a></li>
+        <li><a href="#services">Retail &amp; Commerce</a></li>
+        <li><a href="#services">Travel &amp; Hospitality</a></li>
+        <li><a href="#services">Education</a></li>
+        <li><a href="#services">Energy &amp; Utilities</a></li>
+      </ul>
+    </li>
+    <li><a href="#work">Portfolio</a></li>
+    <li><a href="#work">Case Studies</a></li>
+    <li><a href="#contact" class="contact-btn">Contact Us</a></li>
+  </ul>
+</nav>
+
+<main id="top">
+
+<!-- HERO: 3 videos you can swipe/scroll -->
+<header class="hero" aria-roledescription="carousel" aria-label="Elite Dev services videos">
+  <h1 class="sr">Elite Dev: AI, web, mobile, biotech, fintech and IoT software</h1>
+  <div class="scrollhint" id="hint">Swipe or scroll sideways for more</div>
+  <div class="slides" id="slides">
+    <div class="slide" data-title="AI solutions" data-text="Machine learning, language, vision and forecasting for your business.">
+      <video muted playsinline preload="metadata" poster="videos/ai-solutions.jpg" aria-label="AI Solutions video"><source src="videos/ai-solutions.mp4" type="video/mp4"></video>
+    </div>
+    <div class="slide" data-title="Web and mobile" data-text="Websites, mobile apps, online stores and SaaS platforms people love to use.">
+      <video muted playsinline preload="metadata" poster="videos/web-and-mobile.jpg" aria-label="Web and mobile video"><source src="videos/web-and-mobile.mp4" type="video/mp4"></video>
+    </div>
+    <div class="slide" data-title="Biotech, fintech and IoT" data-text="Deep tech products for real industries, built end to end.">
+      <video muted playsinline preload="metadata" poster="videos/biotech-fintech-iot.jpg" aria-label="Biotech, fintech and IoT video"><source src="videos/biotech-fintech-iot.mp4" type="video/mp4"></video>
+    </div>
+  </div>
+  <div class="hero-ui">
+    <div class="hero-copy">
+      <small id="h-small">AI solutions</small>
+      <p id="h-text">Machine learning, language, vision and forecasting for your business.</p>
+      <div class="btns">
+        <a class="btn btn-primary" href="#contact">Start a project</a>
+        <a class="btn btn-ghost" href="#work">See our work</a>
+      </div>
+    </div>
+    <div class="ctrl">
+      <button class="arrow" id="prev" aria-label="Previous video">&#8592;</button>
+      <div class="dots" id="dots" role="tablist" aria-label="Choose video"></div>
+      <button class="arrow" id="next" aria-label="Next video">&#8594;</button>
+    </div>
+  </div>
+</header>
+
+<!-- MARQUEE -->
+<div class="marq" aria-hidden="true">
+  <div class="track" id="track"></div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow rv">What we do</span>
+        <h2 class="rv d1">One team for your whole <em>digital product</em></h2>
+        <p class="lead rv d2">From the first idea to a live product, we design, build and launch software for startups and enterprises around the world.</p>
+      </div>
+    </div>
+    <div class="svc">
+      <div class="card rv">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/></svg></div>
+        <h3>AI solutions</h3>
+        <p>Intelligent systems that learn from your data and automate real work.</p>
+        <ul><li>Machine learning</li><li>NLP</li><li>Computer vision</li><li>Predictive analytics</li></ul>
+      </div>
+      <div class="card rv d1">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></div>
+        <h3>Web development</h3>
+        <p>Fast, secure and responsive websites and platforms that turn visitors into customers.</p>
+        <ul><li>Websites</li><li>E-commerce</li><li>SaaS platforms</li><li>Enterprise systems</li></ul>
+      </div>
+      <div class="card rv d2">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div>
+        <h3>Mobile apps</h3>
+        <p>Smooth iOS and Android apps with clean design and solid engineering.</p>
+        <ul><li>iOS</li><li>Android</li><li>Cross-platform</li></ul>
+      </div>
+      <div class="card rv">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3c0 6 12 6 12 12M18 3c0 6-12 6-12 12M6 21c0-3 3-4.5 6-4.5M18 21c0-3-3-4.5-6-4.5M8 8h8M8.5 13h7"/></svg></div>
+        <h3>Biotech software</h3>
+        <p>Software for healthcare and life sciences, from genomics to personalised medicine.</p>
+        <ul><li>Genomics</li><li>Drug discovery</li><li>Health data</li></ul>
+      </div>
+      <div class="card rv d1">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-9"/><path d="M15 6h6v6"/></svg></div>
+        <h3>Fintech</h3>
+        <p>Secure financial products that move money and make sense of it.</p>
+        <ul><li>Payment gateways</li><li>Blockchain</li><li>Robo-advisors</li><li>Data analytics</li></ul>
+      </div>
+      <div class="card rv d2">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.5"/><path d="M7.5 7.5a6.4 6.4 0 000 9M16.5 7.5a6.4 6.4 0 010 9M4.5 4.5a10.6 10.6 0 000 15M19.5 4.5a10.6 10.6 0 010 15"/></svg></div>
+        <h3>IoT</h3>
+        <p>Connected devices, sensors and dashboards that turn live data into decisions.</p>
+        <ul><li>Devices</li><li>Sensors</li><li>Live dashboards</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LATEST PROJECTS -->
+<section id="work" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow rv">Latest work</span>
+        <h2 class="rv d1">Products we have <em>built and launched</em></h2>
+      </div>
+      <p class="lead rv d2" style="margin:0">Scroll sideways to see more of our projects.</p>
+    </div>
+    <div class="projects" id="projects">
+      <!-- TIP: change each href="#" to the real case study link -->
+      <a class="proj" href="#">
+        <div class="cover g1"><span class="pill-new">Newest flagship</span>
+          <div class="ui"><div class="tb"><i></i><i></i><i></i></div><div class="ln" style="width:70%"></div><div class="ln" style="width:48%"></div><div class="big"></div><div class="bl"><b></b><b></b><b></b></div></div></div>
+        <div class="pinfo"><div class="tags"><span>AI agent</span><span>Industry</span></div><h3>AI agent for industrialists</h3><p>An intelligent assistant that helps industrial businesses work faster with their own data.</p><span class="go">View case study &rarr;</span></div>
+      </a>
+      <a class="proj" href="#">
+        <div class="cover g2">
+          <div class="ui"><div class="tb"><i></i><i></i><i></i></div><div class="ln" style="width:60%"></div><div class="big"></div><div class="bl"><b></b><b></b><b></b></div></div></div>
+        <div class="pinfo"><div class="tags"><span>Biotech</span><span>SaaS</span><span>AI</span></div><h3>MedSynapse</h3><p>An AI platform for early drug discovery that brings Ayurveda and Western medicine together.</p><span class="go">View case study &rarr;</span></div>
+      </a>
+      <a class="proj" href="#">
+        <div class="cover g4">
+          <div class="ui"><div class="tb"><i></i><i></i><i></i></div><div class="ln" style="width:55%"></div><div class="ln" style="width:75%"></div><div class="bl"><b></b><b></b><b></b></div><div class="big"></div></div></div>
+        <div class="pinfo"><div class="tags"><span>Sustainability</span><span>SaaS</span><span>AI</span></div><h3>Tecsol</h3><p>An AI SaaS that helps organisations plan and track sustainable development.</p><span class="go">View case study &rarr;</span></div>
+      </a>
+      <a class="proj" href="#">
+        <div class="cover g3">
+          <div class="ui"><div class="tb"><i></i><i></i><i></i></div><div class="ln" style="width:50%"></div><div class="big"></div><div class="bl"><b></b><b></b><b></b></div></div></div>
+        <div class="pinfo"><div class="tags"><span>IoT</span><span>Hardware</span></div><h3>Neuroband</h3><p>A connected wearable device paired with software for live data.</p><span class="go">View case study &rarr;</span></div>
+      </a>
+      <a class="proj" href="#">
+        <div class="cover g8">
+          <div class="ui"><div class="tb"><i></i><i></i><i></i></div><div class="ln" style="width:65%"></div><div class="ln" style="width:40%"></div><div class="big"></div><div class="bl"><b></b><b></b><b></b></div></div></div>
+        <div class="pinfo"><div class="tags"><span>Branding</span><span>Social media</span></div><h3>ROOT &amp; RISE</h3><p>Logo, colour system and social identity for a Sri Lankan plant-based food brand.</p><span class="go">View case study &rarr;</span></div>
+      </a>
+      <a class="proj" href="#">
+        <div class="cover g5">
+          <div class="ui"><div class="tb"><i></i><i></i><i></i></div><div class="ln" style="width:58%"></div><div class="big"></div><div class="bl"><b></b><b></b><b></b></div></div></div>
+        <div class="pinfo"><div class="tags"><span>Website</span><span>E-commerce</span></div><h3>Jewellery store</h3><p>An elegant online store that shows off each piece and makes buying simple.</p><span class="go">View case study &rarr;</span></div>
+      </a>
+      <a class="proj" href="#">
+        <div class="cover g7">
+          <div class="ui"><div class="tb"><i></i><i></i><i></i></div><div class="ln" style="width:62%"></div><div class="big"></div><div class="bl"><b></b><b></b><b></b></div></div></div>
+        <div class="pinfo"><div class="tags"><span>Website</span><span>E-commerce</span></div><h3>Furniture store</h3><p>A clean, fast storefront for browsing and ordering furniture online.</p><span class="go">View case study &rarr;</span></div>
+      </a>
+      <a class="proj" href="#">
+        <div class="cover g6">
+          <div class="ui"><div class="tb"><i></i><i></i><i></i></div><div class="ln" style="width:52%"></div><div class="big"></div><div class="bl"><b></b><b></b><b></b></div></div></div>
+        <div class="pinfo"><div class="tags"><span>Website</span><span>Fitness</span></div><h3>Gym website</h3><p>A high-energy website that turns visitors into members.</p><span class="go">View case study &rarr;</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow rv">How we work</span>
+        <h2 class="rv d1">From idea to launch in <em>four steps</em></h2>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step rv"><h3>Discover</h3><p>We listen, learn your goals and users, and agree on what to build first.</p></div>
+      <div class="step rv d1"><h3>Design</h3><p>Clear flows and polished screens you can review before any code is written.</p></div>
+      <div class="step rv d2"><h3>Build</h3><p>Clean, tested code delivered in short cycles, so you see progress every week.</p></div>
+      <div class="step rv d3"><h3>Launch and grow</h3><p>We deploy, monitor and keep improving as your users and data grow.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO LIBRARY -->
+<section id="videos" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow rv">Watch</span>
+        <h2 class="rv d1">Our services in <em>60 seconds or less</em></h2>
+      </div>
+      <p class="lead rv d2" style="margin:0">Download the videos to share with your team.</p>
+    </div>
+    <div class="vids">
+      <div class="vcard rv"><video controls playsinline preload="none" poster="videos/ai-solutions.jpg"><source src="videos/ai-solutions.mp4" type="video/mp4"></video>
+        <div class="in"><h3>AI solutions</h3><p>Machine learning, language, vision and forecasting.</p><a class="btn btn-ghost" href="videos/ai-solutions.mp4" download>Download video</a></div></div>
+      <div class="vcard rv d1"><video controls playsinline preload="none" poster="videos/web-and-mobile.jpg"><source src="videos/web-and-mobile.mp4" type="video/mp4"></video>
+        <div class="in"><h3>Web and mobile</h3><p>Websites, apps, online stores and SaaS platforms.</p><a class="btn btn-ghost" href="videos/web-and-mobile.mp4" download>Download video</a></div></div>
+      <div class="vcard rv d2"><video controls playsinline preload="none" poster="videos/biotech-fintech-iot.jpg"><source src="videos/biotech-fintech-iot.mp4" type="video/mp4"></video>
+        <div class="in"><h3>Biotech, fintech and IoT</h3><p>Deep tech products for real industries.</p><a class="btn btn-ghost" href="videos/biotech-fintech-iot.mp4" download>Download video</a></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow rv">Client reviews</span>
+        <h2 class="rv d1">What our clients <em>say about us</em></h2>
+      </div>
+    </div>
+    <div class="reviews" id="reviews"></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="contact" style="padding-top:20px;padding-bottom:0">
+  <div class="wrap">
+    <div class="cta rv">
+      <h2>Tell us what you want to <em>build.</em></h2>
+      <p>Share your idea and we will reply with a clear plan, timeline and next steps.</p>
+      <div class="btns">
+        <a class="btn btn-primary" id="mailBtn" href="#">Book a call</a>
+        <a class="btn btn-ghost" href="#work">See our work</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="logo" href="#top">Elite<span>Dev</span></a>
+        <p>AI solutions, websites, mobile apps and deep tech software for businesses worldwide.</p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="#services">Services</a><a href="#work">Work</a><a href="#process">Process</a><a href="#videos">Videos</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a>
+      </nav>
+    </div>
+    <p class="copy">&copy; <span id="yr"></span> Elite Dev. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+/* ========= EDIT THESE ========= */
+const CONTACT_EMAIL = "your-email@example.com";   // <-- put your real email here
+const REVIEWS = [
+  // sample:true shows a "Sample" tag. Replace with real client reviews, then delete sample:true.
+  {name:"Client name", role:"Founder, Company", text:"Write your client's real words here. A short, specific review about the result works best.", sample:true},
+  {name:"Client name", role:"CEO, Company", text:"Another real review goes here. Mention what Elite Dev built and how it helped the business.", sample:true},
+  {name:"Client name", role:"Product lead, Company", text:"A third review goes here. Add as many as you like, they scroll sideways.", sample:true}
+];
+/* ============================== */
+
+/* mobile menu */
+const mt=document.getElementById('menu-toggle'),menu=document.getElementById('menu');
+mt.addEventListener('click',()=>{const o=menu.classList.toggle('active');mt.setAttribute('aria-expanded',o)});
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.classList.remove('active')));
+
+/* marquee */
+const words=['AI Solutions','Web Development','Mobile Apps','Biotech','Fintech','IoT','SaaS Platforms','E-commerce','Cloud and DevOps','UI/UX Design'];
+const track=document.getElementById('track');
+track.innerHTML=[...words,...words].map(w=>`<span>${w}</span>`).join('');
+
+/* reviews */
+const rv=document.getElementById('reviews');
+rv.innerHTML=REVIEWS.map(r=>`<figure class="rev">${r.sample?'<span class="sample">Sample, replace</span>':''}<div class="stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>${r.text}</blockquote><figcaption class="who"><div class="av">${r.name.trim().charAt(0).toUpperCase()}</div><div><b>${r.name}</b><small>${r.role}</small></div></figcaption></figure>`).join('');
+
+/* contact */
+document.getElementById('mailBtn').href='mailto:'+CONTACT_EMAIL+'?subject='+encodeURIComponent('Project enquiry for Elite Dev');
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+/* reveal on scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.14});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* card spotlight + cursor glow */
+document.querySelectorAll('.card').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}));
+const glow=document.getElementById('glow');
+addEventListener('pointermove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px'});
+
+/* ===== HERO VIDEO SLIDER ===== */
+const slides=document.getElementById('slides');
+const slideEls=[...slides.querySelectorAll('.slide')];
+const vids=slideEls.map(s=>s.querySelector('video'));
+const dots=document.getElementById('dots');
+const hs=document.getElementById('h-small'),ht=document.getElementById('h-text');
+let cur=0,userHold=false;
+slideEls.forEach((s,i)=>{const b=document.createElement('button');b.setAttribute('role','tab');b.setAttribute('aria-label',s.dataset.title);b.innerHTML='<i></i>';b.addEventListener('click',()=>go(i));dots.appendChild(b)});
+const dotEls=[...dots.children];
+function go(i){i=(i+slideEls.length)%slideEls.length;slides.scrollTo({left:i*slides.clientWidth,behavior:'smooth'})}
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur+1);
+function setCurrent(i){
+  if(i===cur&&vids[i].dataset.started)return;
+  cur=i;
+  vids.forEach((v,k)=>{if(k!==i){v.pause();v.currentTime=0}});
+  const v=vids[i];v.dataset.started=1;v.currentTime=0;
+  const p=v.play();if(p&&p.catch)p.catch(()=>{});
+  hs.textContent=slideEls[i].dataset.title;ht.textContent=slideEls[i].dataset.text;
+  dotEls.forEach((d,k)=>{d.classList.toggle('on',k===i);d.classList.toggle('done',k<i);d.style.setProperty('--p',0)});
+}
+let tick;
+slides.addEventListener('scroll',()=>{clearTimeout(tick);tick=setTimeout(()=>{const i=Math.round(slides.scrollLeft/slides.clientWidth);if(i!==cur||!vids[i].dataset.started)setCurrent(i);document.getElementById('hint').style.opacity=0},90)},{passive:true});
+vids.forEach((v,i)=>{
+  v.addEventListener('timeupdate',()=>{if(i===cur&&v.duration)dotEls[i].style.setProperty('--p',v.currentTime/v.duration)});
+  v.addEventListener('ended',()=>{if(i===cur)go(cur+1)});
+});
+/* pause hero when scrolled away */
+new IntersectionObserver(es=>es.forEach(e=>{const v=vids[cur];if(e.isIntersecting){v.play&&v.play().catch(()=>{})}else v.pause()}),{threshold:.25}).observe(document.querySelector('.hero'));
+addEventListener('resize',()=>slides.scrollTo({left:cur*slides.clientWidth}));
+setCurrent(0);
+addEventListener('pointerdown',function f(){vids[cur].play().catch(()=>{});removeEventListener('pointerdown',f)},{once:true});
+</script>
+</body>
+</html>
